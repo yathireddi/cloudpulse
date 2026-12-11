@@ -1,70 +1,292 @@
-# CloudPulse
+# 🚀 CloudPulse – API Uptime & Performance Monitoring
 
-An API uptime, latency and incident monitor. Teams add their API endpoints, CloudPulse checks them on a schedule, shows whether each one is Healthy, Degraded or Down, and keeps a history of incidents.
+<p align="center">
+  <strong>Monitor API Health • Track Performance • Detect Incidents</strong>
+</p>
 
-## Features
-- Endpoint CRUD with validation (valid URL, allowed method, timeout and interval ranges, private/internal IPs blocked)
-- Scheduler (node-cron) checks active endpoints with fetch + AbortController; handles timeouts, DNS failures and unexpected status codes; no overlapping runs
-- Incident logic: 3 consecutive failures open an incident, the first success resolves it; slow responses mark an endpoint Degraded
-- 24-hour uptime % and average latency (MongoDB aggregation pipeline)
-- Check logs auto-delete after 7 days (TTL index)
-- React dashboard: status badges, uptime cards, latency bar chart (Recharts), incident list, endpoint form
-- Seed script with one healthy and one deliberately failing endpoint
+<p align="center">
+  🌐 [Live Demo](https://cloudpulse-3nfw.onrender.com) •
+  ⚙️ [Backend Health](https://cloudpulse-backend-wguv.onrender.com/api/health) •
+  📂 [GitHub Repository](https://github.com/yathireddi/cloudpulse)
+</p>
 
-## Technologies
-MongoDB + Mongoose, Express.js, React (Vite), Node.js, node-cron, Recharts, Jest, Supertest, mongodb-memory-server.
+---
 
-## Architecture
+## 📌 About CloudPulse
+
+**CloudPulse** is a full-stack API uptime and performance monitoring application designed to monitor the availability and response times of API endpoints.
+
+It automatically checks registered endpoints, records monitoring results, calculates uptime statistics, and detects service failures.
+
+The application provides a centralized dashboard where users can monitor endpoint health, analyze performance through charts, manage endpoints, and track incidents.
+
+## ✨ Key Features
+
+- **Automatic API Monitoring:** Periodically checks registered API endpoints.
+- **Endpoint Management:** Add, update, pause, resume, and delete endpoints.
+- **Health Status Monitoring:** Tracks Healthy, Degraded, and Down statuses.
+- **Uptime Calculation:** Calculates endpoint availability over the last 24 hours.
+- **Latency Tracking:** Measures and displays average API response times.
+- **Incident Detection:** Detects repeated failures and creates incidents.
+- **Incident Resolution:** Tracks recovery when an endpoint starts responding successfully again.
+- **Interactive Dashboard:** Displays monitoring statistics and performance charts.
+- **Monitoring Logs:** Stores endpoint check results in MongoDB.
+
+## 🌐 Live Demo
+
+| Service | URL |
+|---|---|
+| Frontend | [CloudPulse Dashboard](https://cloudpulse-3nfw.onrender.com) |
+| Backend | [CloudPulse Backend](https://cloudpulse-backend-wguv.onrender.com) |
+| Backend Health | [Health Check](https://cloudpulse-backend-wguv.onrender.com/api/health) |
+
+## 📸 Application Screenshots
+
+### 1. Dashboard Overview
+
+Displays endpoint uptime percentages, average latency, total checks, and performance charts.
+
+![CloudPulse Dashboard](docs/screenshots/dashboard.png)
+
+### 2. Endpoint Monitoring
+
+View registered endpoints, their URLs, monitoring intervals, and current health status. Pause, resume, or delete endpoints.
+
+![Endpoint Monitoring](docs/screenshots/endpoints.png)
+
+### 3. Performance Analytics
+
+Visualize average response times and compare the performance of monitored endpoints.
+
+![Performance Analytics](docs/screenshots/performance.png)
+
+### 4. Incident Management
+
+Track detected API failures, incident status, start time, resolution time, and failure count.
+
+![Incident Management](docs/screenshots/incidents.png)
+
+### 5. Add New Endpoint
+
+Register an API by providing its name, URL, HTTP method, expected status code, timeout, and monitoring interval.
+
+![Add Endpoint](docs/screenshots/add-endpoint.png)
+
+---
+
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| React.js | Frontend development |
+| Vite | Frontend build tool |
+| Node.js | Backend runtime |
+| Express.js | REST API framework |
+| MongoDB Atlas | Database |
+| Mongoose | Database object modeling |
+| Recharts | Data visualization |
+| node-cron | Scheduled monitoring |
+| Jest | Backend testing |
+| Supertest | API testing |
+| Render | Cloud deployment |
+| Git & GitHub | Version control |
+
+## 🏗️ System Architecture
+
+```text
+                 ┌──────────────────────┐
+                 │    React Frontend    │
+                 │      Dashboard       │
+                 └──────────┬───────────┘
+                            │
+                         REST API
+                            │
+                 ┌──────────▼───────────┐
+                 │    Express Server    │
+                 └──────────┬───────────┘
+                            │
+             ┌──────────────┼──────────────┐
+             │              │              │
+       ┌─────▼─────┐  ┌─────▼─────┐  ┌─────▼─────┐
+       │  Checker  │  │ Incident  │  │ Statistics│
+       │  Service  │  │  Service  │  │  Service  │
+       └─────┬─────┘  └─────┬─────┘  └─────┬─────┘
+             │              │              │
+             └──────────────┼──────────────┘
+                            │
+                 ┌──────────▼───────────┐
+                 │       MongoDB        │
+                 │                      │
+                 │  Endpoints           │
+                 │  Check Logs          │
+                 │  Incidents           │
+                 └──────────────────────┘
+
+                 Background Scheduler
+                 periodically checks
+                 active endpoints.
 ```
-React (Vite)  --/api-->  Express routes -> controllers -> models (Mongoose) -> MongoDB
-                                  ^
-node-cron scheduler -> checker (fetch) -> CheckLog + incidentService -> Endpoint / Incident
-```
-- `backend/src/models`: Endpoint, CheckLog (7-day TTL), Incident
-- `backend/src/services`: checker, incidentService, statsService (core logic)
-- `backend/src/scheduler.js`: decides which endpoints are due, prevents overlapping checks
-- `backend/src/middleware/errorHandler.js`: one central place for error responses
-- `frontend/src`: components and a small API layer (`api.js`)
 
-## Setup
-Requirements: Node 20+, a MongoDB Atlas free cluster (or local MongoDB).
+## 📂 Project Structure
+
+```text
+cloudpulse/
+│
+├── backend/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── middleware/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   ├── services/
+│   │   ├── scheduler.js
+│   │   ├── app.js
+│   │   └── server.js
+│   │
+│   ├── seed/
+│   ├── tests/
+│   ├── .env.example
+│   └── package.json
+│
+├── frontend/
+│   ├── src/
+│   └── package.json
+│
+├── docs/
+│   └── screenshots/
+│       ├── dashboard.png
+│       ├── endpoints.png
+│       ├── incidents.png
+│       ├── add-endpoint.png
+│       └── performance.png
+│
+├── .gitignore
+└── README.md
+```
+
+## ⚙️ Installation and Setup
+
+### Prerequisites
+
+- Node.js
+- npm
+- MongoDB Atlas account or local MongoDB
+- Git
+
+### 1. Clone the Repository
+
 ```bash
 git clone https://github.com/yathireddi/cloudpulse.git
-cd cloudpulse/backend && npm install
-cp .env.example .env        # then put your MONGODB_URI in .env
-cd ../frontend && npm install
+cd cloudpulse
 ```
 
-## Run
+### 2. Backend Setup
+
 ```bash
-# terminal 1
-cd backend && npm run seed && npm run dev     # API on http://localhost:5000
-# terminal 2
-cd frontend && npm run dev                    # app on http://localhost:5173
+cd backend
+npm install
 ```
-Tests: `cd backend && npm test` (uses an in-memory MongoDB, no Atlas needed; first run downloads a MongoDB binary).
 
-## API
-| Method | Path | Purpose |
+Create a `.env` file using `.env.example` and configure your MongoDB connection:
+
+```env
+MONGODB_URI=your_mongodb_connection_string
+PORT=5000
+```
+
+Start the backend:
+
+```bash
+npm run dev
+```
+
+Backend runs at:
+
+`http://localhost:5000`
+
+### 3. Frontend Setup
+
+Open another terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open the local frontend URL displayed by Vite, usually:
+
+`http://localhost:5173`
+
+### 4. Run Backend Tests
+
+From the backend directory:
+
+```bash
+npm test
+```
+
+## 🔗 API Endpoints
+
+| HTTP Method | Endpoint | Description |
 |---|---|---|
-| GET/POST | /api/endpoints | list / create |
-| GET/PUT/DELETE | /api/endpoints/:id | read / update / delete |
-| GET | /api/endpoints/:id/logs?limit=50 | recent check logs |
-| GET | /api/incidents?status=open | incidents |
-| GET | /api/stats | 24h uptime and latency per endpoint |
+| GET | `/api/health` | Check backend health |
+| GET | `/api/endpoints` | Retrieve all endpoints |
+| POST | `/api/endpoints` | Register a new endpoint |
+| GET | `/api/endpoints/:id` | Retrieve endpoint details |
+| PUT | `/api/endpoints/:id` | Update an endpoint |
+| DELETE | `/api/endpoints/:id` | Delete an endpoint |
+| GET | `/api/endpoints/:id/logs` | Retrieve monitoring logs |
+| GET | `/api/incidents` | Retrieve incidents |
+| GET | `/api/stats` | Retrieve uptime and latency statistics |
 
-## Screenshots
-TODO: add dashboard screenshots or a short demo link here.
+## 🔄 How CloudPulse Works
 
-## Known limitations
-- No alerts (email/Slack): incidents are only visible in the dashboard
-- No authentication: anyone with the URL can manage endpoints
-- Dashboard uses polling (every 10 s), not websockets
-- Limited number of endpoints: one process checks everything, so it suits tens of endpoints, not thousands
-- Private-IP blocking checks the URL text only; a public hostname that resolves to a private IP is not caught
+1. Users register API endpoints through the dashboard.
+2. The background scheduler periodically checks active endpoints.
+3. The checker sends HTTP requests and measures response times.
+4. Monitoring results are saved in MongoDB.
+5. The incident service tracks consecutive failures and recovery.
+6. The statistics service calculates uptime and average latency.
+7. The frontend displays monitoring data through dashboard cards and charts.
 
-## AI development experience (Code0)
-TODO: write in your own words how you used the Code0 VS Code extension overall.
+## 🧪 Testing
 
-## Code0 tasks (3-5)
-TODO: for each task write: what you asked, what Code0 suggested, what you verified yourself, final outcome.
+The backend includes automated tests using:
+
+- Jest
+- Supertest
+- MongoDB Memory Server
+
+The test suite covers backend application logic and API endpoints.
+
+## ⚠️ Current Limitations
+
+- No user authentication or role management.
+- No email or messaging notifications.
+- Dashboard updates through periodic data fetching rather than WebSockets.
+- Designed as a student learning and demonstration project.
+
+## 🎓 What I Learned
+
+- Full-stack application development using React and Node.js.
+- Building and integrating REST APIs.
+- MongoDB database integration with Mongoose.
+- Scheduled background task implementation.
+- HTTP request handling and timeout management.
+- API uptime and latency calculations.
+- Failure detection and incident management.
+- Backend testing and cloud deployment.
+
+## 👨‍💻 Author
+
+**Yathireddi**
+
+GitHub: [@yathireddi](https://github.com/yathireddi)
+
+---
+
+<p align="center">
+  ⭐ If you like this project, consider giving it a star!
+</p>
