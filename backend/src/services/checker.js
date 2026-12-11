@@ -1,10 +1,7 @@
-/**
- * Checks whether an API endpoint is responding as expected.
- */
+
 async function checkEndpoint(endpoint) {
   const controller = new AbortController();
   const start = Date.now();
-
   const timeoutMs = endpoint.timeoutMs || 5000;
 
   const timer = setTimeout(() => {
@@ -34,13 +31,10 @@ async function checkEndpoint(endpoint) {
   } catch (err) {
     const responseTimeMs = Date.now() - start;
 
-    let error;
-
-    if (err.name === 'AbortError' || controller.signal.aborted) {
-      error = `Timed out after ${timeoutMs} ms`;
-    } else {
-      error = err.cause?.code || err.message || 'Request failed';
-    }
+    const error =
+      err.name === 'AbortError' || controller.signal.aborted
+        ? `Timed out after ${timeoutMs} ms`
+        : err.cause?.code || err.message || 'Request failed';
 
     return {
       statusCode: null,
