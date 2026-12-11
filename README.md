@@ -46,31 +46,37 @@ The application provides a centralized dashboard where users can monitor endpoin
 
 Displays endpoint uptime percentages, average latency, total checks, and performance charts.
 
-![CloudPulse Dashboard](docs/screenshots/dashboard.png)
+![CloudPulse Dashboard]<img width="1280" height="570" alt="image" src="https://github.com/user-attachments/assets/40bd056f-fb4e-4ad4-a6c4-9e141f18d8eb" />
+
 
 ### 2. Endpoint Monitoring
 
 View registered endpoints, their URLs, monitoring intervals, and current health status. Pause, resume, or delete endpoints.
 
-![Endpoint Monitoring](docs/screenshots/endpoints.png)
+![Endpoint Monitoring]<img width="1280" height="449" alt="image" src="https://github.com/user-attachments/assets/dc64e9ef-c975-4966-8afe-4d7cd86d7734" />
+
+
 
 ### 3. Performance Analytics
 
 Visualize average response times and compare the performance of monitored endpoints.
 
-![Performance Analytics](docs/screenshots/performance.png)
+![Performance Analytics]<img width="1280" height="570" alt="image" src="https://github.com/user-attachments/assets/4ba2e756-b78c-4a5e-9d0f-46042d175f4f" />
+
 
 ### 4. Incident Management
 
 Track detected API failures, incident status, start time, resolution time, and failure count.
 
-![Incident Management](docs/screenshots/incidents.png)
+![Incident Management]<img width="1280" height="430" alt="image" src="https://github.com/user-attachments/assets/c5ce512c-b6b1-4c54-b2b2-dad829fb0cd5" />
+
 
 ### 5. Add New Endpoint
 
 Register an API by providing its name, URL, HTTP method, expected status code, timeout, and monitoring interval.
 
-![Add Endpoint](docs/screenshots/add-endpoint.png)
+![Add Endpoint]<img width="1280" height="450" alt="image" src="https://github.com/user-attachments/assets/c3b3095c-7103-4f05-af74-1e6929e3d91a" />
+
 
 ---
 
